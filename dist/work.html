@@ -248,6 +248,96 @@ body { font-family: 'Inter', sans-serif; }
     .work-card { padding: 1.3rem; }
     .work-card-number { font-size: 1.5rem; }
 }
+/* ===== Liquid glass theme ===== */
+/* Liquid glass theme: load AFTER main.css on every page. Plain CSS, no recompile needed. */
+:root{
+  --f:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,"Segoe UI",sans-serif;
+  --g-bd:rgba(255,255,255,.14);
+  --g-fill:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
+  --g-fill-hover:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.06));
+}
+html{background:#000;overscroll-behavior:none}
+body{font-family:var(--f)!important;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;position:relative}
+
+/* Colour blobs behind the glass (same black + green + soft blue/orange accents) */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(520px 420px at 10% 15%,rgba(127,255,0,.22),transparent 70%),
+    radial-gradient(480px 480px at 90% 32%,rgba(77,166,255,.18),transparent 70%),
+    radial-gradient(520px 420px at 55% 95%,rgba(255,159,64,.13),transparent 70%)}
+body#bg-img::before{display:none}
+main,footer{position:relative;z-index:1}
+
+/* Mono/label fonts -> iOS system font */
+.section-label,.hero-role,.skill-card-title,.skill-bar-pct,.cert-badge,.card-title,.card-date,.sub-role,
+.card-tag,.work-card-number,.work-card-type,.work-card-title,.work-tag,.work-card-link,.github-cta-text h3,
+.github-cta-link,.contact-card-label,.social-card,.avail-text h4,.avail-cta,.branding-title,.project-name,
+.nav-link::before,.hero-text h1{font-family:var(--f)!important}
+.section-label,.hero-role,.skill-card-title,.work-card-type,.contact-card-label{letter-spacing:.14em;font-weight:600}
+.lg-heading{font-weight:600;letter-spacing:-.03em}
+
+/* Glass surfaces */
+.skill-card,.timeline-card,.cert-card,.work-card,.project-card,.contact-card,.social-card,
+.github-cta,.availability-banner,.hero-links a{
+  background:var(--g-fill)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border-right-color:var(--g-bd);border-bottom-color:var(--g-bd);
+  border-radius:20px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 12px 32px rgba(0,0,0,.45)}
+.project-card,.social-card,.github-cta,.hero-links a{border-color:var(--g-bd)}
+.skill-card:hover,.timeline-card:hover,.cert-card:hover,.work-card:hover,.project-card:hover,
+.contact-card:hover,.social-card:hover{background:var(--g-fill-hover)!important}
+.hero-links a{border-radius:999px}
+
+/* Pills */
+.skill-tag,.card-tag,.work-tag,.stack-badge{background:rgba(255,255,255,.07)!important;
+  border-color:rgba(255,255,255,.13)!important;border-radius:999px;padding-left:.7rem;padding-right:.7rem}
+.card-date,.cert-badge,.sub-role,.work-card-type,.work-card-link,.avail-cta,.github-cta-link,.cta-primary,.cta-secondary{border-radius:999px}
+.skill-bar-track,.skill-bar-fill{border-radius:999px}
+.hero-photo{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 40px rgba(127,255,0,.25)}
+
+#main-footer{background:rgba(255,255,255,.04)!important;border-top:1px solid var(--g-bd);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+
+/* Work cards auto-number (so new cards never need renumbering) */
+.work-cards{counter-reset:w}
+.work-card{counter-increment:w}
+.work-card-number{font-size:0!important}
+.work-card-number::after{content:counter(w,decimal-leading-zero);font-size:2rem}
+
+/* ===== Menu: liquid glass ===== */
+.menu{z-index:9999!important}
+header{z-index:5!important}
+.menu-btn{position:fixed!important;z-index:10000!important}
+.menu-branding,.menu-nav{background-color:#050505!important;opacity:1!important}
+.menu-branding{background-image:radial-gradient(360px 320px at 30% 25%,rgba(127,255,0,.16),transparent 70%),radial-gradient(360px 320px at 75% 85%,rgba(255,159,64,.12),transparent 70%)!important;gap:1rem;border-right:1px solid rgba(255,255,255,.08)}
+.menu-nav{background-image:radial-gradient(420px 360px at 70% 20%,rgba(77,166,255,.16),transparent 70%),radial-gradient(420px 360px at 25% 85%,rgba(127,255,0,.14),transparent 70%)!important;align-items:center!important;gap:.6rem;padding:0 2rem!important}
+.menu-branding .portrait{width:190px;height:190px;border-radius:50%;background-repeat:no-repeat!important;background-size:cover!important;background-position:center top!important;border:2px solid #7FFF00!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 0 0 10px rgba(255,255,255,.06),0 0 0 11px rgba(255,255,255,.16),0 24px 60px rgba(0,0,0,.65),0 0 70px rgba(127,255,0,.22)}
+.branding-name{font-size:1.15rem;font-weight:600;color:#fff;margin:0;text-align:center}
+.branding-title{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#7FFF00;margin:0;text-align:center}
+.menu .nav-item{width:420px!important;max-width:86vw;border:0!important}
+.menu .nav-link{display:flex!important;align-items:center;justify-content:center;position:relative;width:100%;padding:.95rem 3rem!important;border-radius:18px;border:1px solid transparent;font-size:1.3rem!important;font-weight:500!important;letter-spacing:.08em!important;text-transform:uppercase;color:#fff;text-decoration:none;background:transparent;transition:background .35s,border-color .35s,box-shadow .35s,transform .35s,color .35s!important}
+.menu .nav-link i{display:none}
+.menu .nav-link::before{content:none!important;display:none!important}
+.menu .nav-link::after{content:'\2192';position:absolute;right:1.4rem;top:50%;font-size:1rem;color:rgba(255,255,255,.25);transform:translate(-6px,-50%);transition:all .35s}
+.menu .nav-link:hover,.menu .nav-item.current>.nav-link{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border-color:rgba(255,255,255,.24);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 12px 32px rgba(0,0,0,.5),0 0 30px rgba(127,255,0,.14);transform:translateX(6px)}
+.menu .nav-link:hover{color:#fff}
+.menu .nav-item.current>.nav-link{color:#7FFF00}
+.menu .nav-link:hover::after,.menu .nav-item.current>.nav-link::after{color:#7FFF00;transform:translate(0,-50%)}
+@media(max-width:768px){
+.menu-branding{height:30vh!important;gap:.4rem}
+.menu-nav{height:70vh!important;padding:0 1rem!important;gap:.4rem}
+.menu-branding .portrait{width:104px!important;height:104px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 0 0 6px rgba(255,255,255,.06),0 0 0 7px rgba(255,255,255,.16),0 14px 34px rgba(0,0,0,.6),0 0 40px rgba(127,255,0,.2)}
+.branding-name{font-size:1rem}
+.branding-title{font-size:.58rem}
+.menu .nav-item{width:86vw!important}
+.menu .nav-link{font-size:1.05rem!important;padding:.8rem 2.6rem!important}
+.menu .nav-link::after{right:1rem}
+}
+.menu-branding .portrait{background-image:url(img/profile-2026.jpg)!important}
+.hero-photo{object-position:center top;box-shadow:0 0 0 8px rgba(255,255,255,.06),0 0 0 9px rgba(255,255,255,.15),0 18px 50px rgba(0,0,0,.55),0 0 50px rgba(127,255,0,.2)}
+.work-card-number{display:none!important}
+.work-card-number::after{content:none!important}
 </style>
 </head>
 <body>
@@ -255,7 +345,9 @@ body { font-family: 'Inter', sans-serif; }
     <div class="menu-btn"><div class="btn-lines"></div><div class="btn-lines"></div><div class="btn-lines"></div></div>
     <nav class="menu">
         <div class="menu-branding">
-          <div class="portrait"></div>
+            <div class="portrait"></div>
+            <p class="branding-name">Mitul Panchal</p>
+            <p class="branding-title">Manager &middot; Data Architecture &amp; AI</p>
         </div>
         <ul class="menu-nav">
             <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
@@ -271,17 +363,53 @@ body { font-family: 'Inter', sans-serif; }
     <h2 class="sm-heading">Projects &amp; Professional Contributions</h2>
 
     <div class="work-intro">
-        <p>A selection of professional projects I've designed and built at ICICI Lombard — spanning data lake architecture, real-time APIs, and automation systems. These are enterprise-grade, production systems serving large-scale BFSI operations.</p>
+        <p>A selection of projects across PwC India and ICICI Lombard, spanning AI programme delivery, data lake architecture, real-time APIs and automation. Client details are kept confidential.</p>
     </div>
 
     <p class="section-label">Featured Projects</p>
 
     <div class="work-cards">
+        <div class="work-card">
+            <div class="work-card-header">
+                <div class="work-card-meta">
+                    <span class="work-card-type">AI Lab &middot; Programme Management</span>
+                    <div class="work-card-title">AI Lab: Knowledge Graph Intelligent Warehouse</div>
+                    <div class="work-card-org">PwC India &middot; Telecom client (confidential)</div>
+                </div>
+            </div>
+            <p class="work-card-desc">Program Manager for an AI Lab delivering 6&ndash;7 AI use cases on a Knowledge Graph based intelligent warehouse, proven out as PoCs on AWS.</p>
+            <ul class="work-card-bullets">
+                <li>Manage the use-case portfolio end to end, including business and data understanding</li>
+                <li>Own stakeholder communication across business, technology and the development partner</li>
+                <li>Set up the team coordinating cloud infrastructure; ran validation checks on the knowledge graph</li>
+                <li>Built on AWS: EKS, Bedrock Agents, AgentCore, PostgreSQL, S3</li>
+            </ul>
+            <div class="work-tags"><span class="work-tag work-tag-highlight">Knowledge Graph</span><span class="work-tag work-tag-highlight">AWS</span><span class="work-tag work-tag-highlight">Bedrock Agents</span><span class="work-tag">AgentCore</span><span class="work-tag">EKS</span><span class="work-tag">PostgreSQL</span><span class="work-tag">S3</span><span class="work-tag">Program Management</span></div>
+            <div class="work-card-footer"><div class="work-card-status"><div class="status-dot"></div>In progress &middot; PoC</div></div>
+        </div>
+
+        <div class="work-card internal">
+            <div class="work-card-header">
+                <div class="work-card-meta">
+                    <span class="work-card-type">Data Architecture &middot; Discovery</span>
+                    <div class="work-card-title">Enterprise Data Lake Architecture &amp; Data Discovery</div>
+                    <div class="work-card-org">PwC India &middot; Insurance client (confidential)</div>
+                </div>
+            </div>
+            <p class="work-card-desc">Discovery and architecture work with the client to understand where their data sits and shape a data lake architecture across business functions.</p>
+            <ul class="work-card-bullets">
+                <li>Mapped data sources and ownership across business functions</li>
+                <li>Worked with each function to understand its data and needs</li>
+                <li>Contributed to the target data lake architecture</li>
+            </ul>
+            <div class="work-tags"><span class="work-tag work-tag-highlight">Data Architecture</span><span class="work-tag work-tag-highlight">Data Lake</span><span class="work-tag">Data Discovery</span><span class="work-tag">Stakeholder Management</span></div>
+            <div class="work-card-footer"><div class="work-card-status"><div class="status-dot" style="background:#4da6ff;box-shadow:0 0 6px rgba(77,166,255,.6)"></div>Discovery phase</div></div>
+        </div>
+
 
         <!-- Project 1 -->
         <div class="work-card">
             <div class="work-card-header">
-                <div class="work-card-number">01</div>
                 <div class="work-card-meta">
                     <span class="work-card-type">Automation &middot; BFSI</span>
                     <div class="work-card-title">Python Automation for Open Architecture Framework</div>
@@ -318,7 +446,6 @@ body { font-family: 'Inter', sans-serif; }
         <!-- Project 2 -->
         <div class="work-card internal">
             <div class="work-card-header">
-                <div class="work-card-number">02</div>
                 <div class="work-card-meta">
                     <span class="work-card-type">Data Platform &middot; Azure</span>
                     <div class="work-card-title">Enterprise Data Lake Platform</div>
@@ -357,7 +484,6 @@ body { font-family: 'Inter', sans-serif; }
         <!-- Project 3 -->
         <div class="work-card">
             <div class="work-card-header">
-                <div class="work-card-number">03</div>
                 <div class="work-card-meta">
                     <span class="work-card-type">API Development &middot; Real-Time</span>
                     <div class="work-card-title">Customer Eligibility API</div>
@@ -394,7 +520,6 @@ body { font-family: 'Inter', sans-serif; }
         <!-- Project 4 -->
         <div class="work-card internal">
             <div class="work-card-header">
-                <div class="work-card-number">04</div>
                 <div class="work-card-meta">
                     <span class="work-card-type">Real-Time &middot; ML Scoring</span>
                     <div class="work-card-title">Real-Time Event Scoring Platform</div>
